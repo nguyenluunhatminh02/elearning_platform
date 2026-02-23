@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lesson {
+  id             String     @id @default(uuid())
+  title          String
+  description    String?    @db.Text
+  courseId       String
+  sectionId      String?
+  order          Int        @default(0)
+  type           LessonType @default(VIDEO)
+  duration       Int        @default(0)
+  youtubeVideoId String?
+  youtubeUrl     String?
+  content        String?    @db.Text
+  isPreview      Boolean    @default(false)
+  isPublished    Boolean    @default(true)
+  resources      Resource[]
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([courseId])
+  @@index([sectionId])
+  @@index([courseId, order])
+  @@map("lessons")
+}
+
+enum LessonType {
+  VIDEO
+  TEXT
+  QUIZ
+}
+
+model Resource {
+  id        String   @id @default(uuid())
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  title     String
+  type      String
+  url       String
+  size      Int?
+  createdAt DateTime @default(now())
+
+  @@index([lessonId])
+  @@map("resources")
+}
+
+model Quiz {
+  id           String         @id @default(uuid())
+  lessonId     String         @unique
+  title        String
+  timeLimit    Int?
+  passingScore Int            @default(70)
+  questions    QuizQuestion[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@map("quizzes")
+}
+
+model QuizQuestion {
+  id            String  @id @default(uuid())
+  quizId        String
+  quiz          Quiz    @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  question      String  @db.Text
+  type          String  @default("multiple_choice")
+  options       Json
+  correctAnswer Json
+  explanation   String? @db.Text
+  points        Int     @default(1)
+  order         Int     @default(0)
+
+  @@index([quizId])
+  @@map("quiz_questions")
+}

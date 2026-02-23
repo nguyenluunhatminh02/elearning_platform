@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Review {
+  id           String    @id @default(uuid())
+  userId       String
+  courseId      String
+  rating       Int
+  comment      String?   @db.Text
+  isApproved   Boolean   @default(true)
+  helpfulCount Int       @default(0)
+  response     String?   @db.Text
+  respondedAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+  @@index([courseId, isApproved])
+  @@map("reviews")
+}
+
+model ReviewHelpful {
+  id       String @id @default(uuid())
+  reviewId String
+  userId   String
+
+  @@unique([reviewId, userId])
+  @@map("review_helpfuls")
+}

@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model UserProfile {
+  id          String    @id @default(uuid())
+  accountId   String    @unique
+  email       String    @unique
+  firstName   String?
+  lastName    String?
+  displayName String?
+  avatar      String?
+  bio         String?
+  phone       String?
+  website     String?
+  expertise   String[]
+  socialLinks Json?
+  preferences Json?
+  role        Role      @default(STUDENT)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("user_profiles")
+}
+
+enum Role {
+  ADMIN
+  INSTRUCTOR
+  STUDENT
+}

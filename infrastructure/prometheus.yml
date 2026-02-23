@@ -1,0 +1,34 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['host.docker.internal:8082']
+  - job_name: 'auth-service'
+    static_configs:
+      - targets: ['host.docker.internal:3001']
+  - job_name: 'user-service'
+    static_configs:
+      - targets: ['host.docker.internal:3002']
+  - job_name: 'course-service'
+    static_configs:
+      - targets: ['host.docker.internal:3003']
+  - job_name: 'lesson-service'
+    static_configs:
+      - targets: ['host.docker.internal:3004']
+  - job_name: 'enrollment-service'
+    static_configs:
+      - targets: ['host.docker.internal:3005']
+  - job_name: 'payment-service'
+    static_configs:
+      - targets: ['host.docker.internal:3006']
+  - job_name: 'notification-service'
+    static_configs:
+      - targets: ['host.docker.internal:3007']
+  - job_name: 'progress-service'
+    static_configs:
+      - targets: ['host.docker.internal:3008']
+  - job_name: 'review-service'
+    static_configs:
+      - targets: ['host.docker.internal:3009']
